@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauti Yetu — Our Voices</title>
+<meta name="description" content="Help build an open dataset of Kenyan languages: translate everyday phrases and record your voice.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b3d2e'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23e9b44c'/%3E%3Cpath d='M8 24c2-4 5-5 8-5s6 1 8 5z' fill='%23c8553d'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="kitenge" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><span class="mark">◖◗</span><div><b>Sauti Yetu</b><small>Our voices · open Kenyan language data</small></div></div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="contribute" class="on">🎙 Contribute</button>
+  <button role="tab" data-tab="mine">📚 My phrases</button>
+  <button role="tab" data-tab="export">📦 Export</button>
+  <button role="tab" data-tab="about">ℹ About</button>
+</nav>
+
+<main>
+  <!-- CONTRIBUTE -->
+  <section id="tab-contribute" class="pane">
+    <div class="row">
+      <div class="field"><label for="lang">Your language</label><select id="lang"></select></div>
+      <div class="field"><label for="dialect">Dialect / area <small>(optional)</small></label><input id="dialect" type="text" maxlength="40" placeholder="e.g. Kipsigis, Nyeri"></div>
+      <div class="field"><label for="cat">Topic</label><select id="cat"></select></div>
+    </div>
+    <div class="bar"><div id="lang-bar"></div></div>
+    <p class="muted small" id="lang-progress"></p>
+
+    <article class="card" id="card">
+      <p class="tag" id="p-cat"></p>
+      <h2 id="p-text"></h2>
+      <p class="muted small">Say it the way you naturally would, not word for word. Use your own spelling.</p>
+
+      <label for="trans">Write it in <b id="lang-name">your language</b></label>
+      <textarea id="trans" rows="2" placeholder="Type the translation here"></textarea>
+
+      <div class="rec">
+        <button class="btn rec-btn" id="rec" type="button"><span class="dot"></span><span id="rec-label">Record my voice</span></button>
+        <canvas id="meter" width="160" height="24" aria-hidden="true"></canvas>
+        <span class="muted small" id="rec-time"></span>
+      </div>
+      <audio id="preview" controls hidden></audio>
+      <p class="muted small" id="rec-hint">Find a quiet place, hold the phone a hand's width from your mouth, and read the phrase in your language.</p>
+      <p class="error" id="err" hidden></p>
+
+      <div class="actions">
+        <button class="btn ghost" id="skip" type="button">Skip</button>
+        <button class="btn primary" id="save" type="button">Save &amp; next ➜</button>
+      </div>
+    </article>
+    <article class="card done" id="all-done" hidden><h2>🎉 You finished every phrase in this topic</h2><p>Pick another topic or language, or open <b>Export</b> to share what you made. Asante sana!</p></article>
+  </section>
+
+  <!-- MINE -->
+  <section id="tab-mine" class="pane" hidden>
+    <div class="row"><div class="field"><label for="mine-lang">Language</label><select id="mine-lang"></select></div></div>
+    <ul class="list" id="mine-list"></ul>
+    <p class="muted center" id="mine-empty">Nothing saved yet. Add your first phrase in the Contribute tab.</p>
+  </section>
+
+  <!-- EXPORT -->
+  <section id="tab-export" class="pane" hidden>
+    <article class="card">
+      <h2>Share your contribution</h2>
+      <p>Everything is saved <b>on this device only</b> until you export it. Nothing is uploaded automatically.</p>
+      <div id="export-stats" class="chips"></div>
+      <h3>About you <small class="muted">(optional, helps researchers; no name or phone number)</small></h3>
+      <div class="row">
+        <div class="field"><label for="age">Age group</label><select id="age"><option value="">Prefer not to say</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
+        <div class="field"><label for="gender">Gender</label><select id="gender"><option value="">Prefer not to say</option><option>female</option><option>male</option><option>other</option></select></div>
+        <div class="field"><label for="county">County</label><input id="county" type="text" maxlength="30" placeholder="e.g. Uasin Gishu"></div>
+      </div>
+      <button class="btn primary big" id="dl" type="button">⬇ Download my contribution (.zip)</button>
+      <ol class="steps">
+        <li>Download the zip above.</li>
+        <li>Open <a id="issue-link" target="_blank" rel="noopener">a new issue on the project page</a>, drag the zip in, and submit.</li>
+        <li>That's it. Accepted contributions are merged into the public dataset.</li>
+      </ol>
+      <p class="muted small">Your anonymous contributor ID: <code id="cid"></code>. Keep it. If you ever want your recordings removed from the dataset, send us this ID.</p>
+    </article>
+    <article class="card"><h3>This device</h3><button class="btn danger" id="wipe" type="button">Delete everything saved on this device</button></article>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tab-about" class="pane" hidden>
+    <article class="card prose">
+      <h2>Why this exists</h2>
+      <p>Most Kenyan languages have almost no open text or voice data, so phones, translators and voice assistants work badly (or not at all) for them. <b>Sauti Yetu</b> lets anyone add a few everyday phrases in their mother tongue, in text and in their own voice, and shares them as an open dataset anyone can use.</p>
+      <h3>What is collected</h3>
+      <ul><li>Your typed translations and voice recordings of everyday phrases.</li><li>The language and dialect you choose, and (if you choose) age group, gender and county.</li><li>A random contributor ID. <b>No name, phone number, email or location tracking.</b></li></ul>
+      <h3>Your choices</h3>
+      <ul><li>Everything stays on your device until you press Download and send the zip yourself.</li><li>Recordings are your voice, which is personal data. Only contribute if you are 18 or older and happy for the recordings to be published under the licence you chose.</li><li>Before you send a zip you can delete any phrase. After sending, ask for removal using your contributor ID.</li></ul>
+      <h3>Good recordings</h3>
+      <ul><li>Quiet place, no music, one speaker.</li><li>Read the phrase once, naturally, without long pauses.</li><li>Do not record other people's names, phone numbers or private details.</li></ul>
+      <p class="muted small">The code is open source (MIT). Contributions are released under the licence shown when you start (CC0 or CC BY 4.0).</p>
+    </article>
+  </section>
+</main>
+
+<dialog id="consent">
+  <form method="dialog" id="consent-form">
+    <h2>Karibu! Before you start</h2>
+    <p>You will translate everyday phrases into your language and (if you wish) record your voice. Together these build an <b>open dataset</b> so technology can understand Kenyan languages.</p>
+    <ul>
+      <li>Everything stays on <b>your device</b> until you export it yourself.</li>
+      <li>If you send it in, your text and recordings become <b>public</b> under the licence below.</li>
+      <li>We store a random ID, never your name or phone number. Your voice is personal data, so please only take part if you are happy with this.</li>
+    </ul>
+    <label class="check"><input type="checkbox" id="c-age"> I am 18 or older.</label>
+    <label class="check"><input type="checkbox" id="c-ok"> I understand and agree that what I send in may be published.</label>
+    <label for="license">Licence for my contributions</label>
+    <select id="license"><option value="CC0-1.0">CC0: public domain, most useful for research (recommended)</option><option value="CC-BY-4.0">CC BY 4.0: free to use with credit</option></select>
+    <button class="btn primary big" id="c-go" value="go" disabled>Start contributing</button>
+  </form>
+</dialog>
+<div class="toasts" id="toasts"></div>
+<script src="prompts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
